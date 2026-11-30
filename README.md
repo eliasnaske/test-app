@@ -10,3 +10,4 @@ make install
 make seed     # optional sample data
 make start    # http://localhost:8000
 ```
+test
