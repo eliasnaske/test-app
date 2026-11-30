@@ -1,0 +1,10 @@
+{
+    "name": "test-app",
+    "build": {
+	"dockerfile": "Dockerfile",
+	"args": { "BASE_IMAGE": "agent-base" }
+    },
+    "remoteUser": "agent",
+    "postCreateCommand": "make install",
+    "forwardPorts": [8000, 5173]
+}

@@ -5,6 +5,13 @@ A small todo app used to test the agent harness.
 - `backend/`: Python 3.12+, FastAPI, SQLite (stdlib `sqlite3`), managed with uv
 - `frontend/`: TypeScript, React, Vite, tested with Vitest + Testing Library
 
+## Environment
+
+Work inside the dev container defined in `.devcontainer/`. It provides
+Python 3.12, uv, Node 24 and make, so don't install other tools or
+runtime versions. If a tool is missing, say so instead of working around
+it. Run `make install` first in a fresh container.
+
 ## Commands (from the repo root)
 
 | What | Command |
@@ -33,4 +40,4 @@ port 8000. The database is `backend/data/todos.db` (override with `TODO_DB`).
 - Run `make check` before you commit. It must pass.
 - Add or update tests for every behavior change, in `backend/tests/` or
   next to the component in `frontend/src/`.
-- Don't change `.github/workflows/`.
+- Don't change `.github/workflows/` or `.devcontainer/`.
