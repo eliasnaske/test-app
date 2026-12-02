@@ -60,6 +60,13 @@ def create_app(db_path: str | None = None, static_dir: Path | None = FRONTEND_DI
         assert cur.lastrowid is not None
         return _to_todo(get_row(cur.lastrowid))
 
+    # Registered before the "/api/todos/{todo_id}" routes so "completed" isn't read as an id.
+    @app.delete("/api/todos/completed", status_code=status.HTTP_204_NO_CONTENT)
+    def clear_completed() -> Response:
+        conn.execute("DELETE FROM todos WHERE done = 1")
+        conn.commit()
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
     @app.patch("/api/todos/{todo_id}")
     def update_todo(todo_id: int, body: TodoUpdate) -> Todo:
         get_row(todo_id)

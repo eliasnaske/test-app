@@ -34,6 +34,7 @@ port 8000. The database is `backend/data/todos.db` (override with `TODO_DB`).
 - `POST /api/todos` `{"title": "..."}`
 - `PATCH /api/todos/{id}` `{"title"?: "...", "done"?: true}`
 - `DELETE /api/todos/{id}`
+- `DELETE /api/todos/completed` (deletes all todos marked done)
 
 ## Rules
 
