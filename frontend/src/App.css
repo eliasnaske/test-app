@@ -46,3 +46,9 @@ li.done label {
 .count {
   color: #666;
 }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
