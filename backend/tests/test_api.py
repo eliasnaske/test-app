@@ -50,3 +50,17 @@ def test_delete(client: TestClient) -> None:
 def test_unknown_todo_is_404(client: TestClient) -> None:
     assert client.patch("/api/todos/99", json={"done": True}).status_code == 404
     assert client.delete("/api/todos/99").status_code == 404
+
+
+def test_clear_completed(client: TestClient) -> None:
+    milk = client.post("/api/todos", json={"title": "Buy milk"}).json()
+    report = client.post("/api/todos", json={"title": "Write report"}).json()
+    client.patch(f"/api/todos/{report['id']}", json={"done": True})
+    assert client.delete("/api/todos/completed").status_code == 204
+    assert client.get("/api/todos").json() == [milk]
+
+
+def test_clear_completed_with_nothing_done(client: TestClient) -> None:
+    milk = client.post("/api/todos", json={"title": "Buy milk"}).json()
+    assert client.delete("/api/todos/completed").status_code == 204
+    assert client.get("/api/todos").json() == [milk]

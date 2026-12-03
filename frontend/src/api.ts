@@ -22,4 +22,5 @@ export const api = {
   update: (id: number, changes: Partial<Pick<Todo, "title" | "done">>) =>
     request<Todo>(`/todos/${id}`, { method: "PATCH", body: JSON.stringify(changes) }),
   remove: (id: number) => request<void>(`/todos/${id}`, { method: "DELETE" }),
+  clearCompleted: () => request<void>("/todos/completed", { method: "DELETE" }),
 };
