@@ -19,6 +19,11 @@ function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Respon
     todos.push(todo);
     return json(todo, 201);
   }
+  if (url === "/api/todos/completed" && method === "DELETE") {
+    const deleted = todos.filter((t) => t.done).length;
+    todos = todos.filter((t) => !t.done);
+    return json({ deleted });
+  }
   const id = Number(url.split("/").pop());
   if (method === "PATCH") {
     const todo = todos.find((t) => t.id === id)!;
@@ -65,4 +70,20 @@ test("deletes a todo", async () => {
   render(<App />);
   await userEvent.click(await screen.findByLabelText("Delete Buy milk"));
   await waitFor(() => expect(screen.queryByText("Buy milk")).not.toBeInTheDocument());
+});
+
+test("clears completed todos", async () => {
+  todos.push({ id: 2, title: "Write report", done: true });
+  render(<App />);
+  await screen.findByText("Write report");
+  await userEvent.click(screen.getByRole("button", { name: "Clear completed" }));
+  await waitFor(() => expect(screen.queryByText("Write report")).not.toBeInTheDocument());
+  expect(screen.getByText("Buy milk")).toBeInTheDocument();
+  expect(todos).toEqual([{ id: 1, title: "Buy milk", done: false }]);
+});
+
+test("disables clear completed when nothing is done", async () => {
+  render(<App />);
+  await screen.findByText("Buy milk");
+  expect(screen.getByRole("button", { name: "Clear completed" })).toBeDisabled();
 });

@@ -44,7 +44,15 @@ export default function App() {
     });
   }
 
+  function clearCompleted() {
+    run(async () => {
+      await api.clearCompleted();
+      setTodos((prev) => prev.filter((t) => !t.done));
+    });
+  }
+
   const open = todos.filter((t) => !t.done).length;
+  const completed = todos.length - open;
 
   return (
     <main>
@@ -72,7 +80,12 @@ export default function App() {
           </li>
         ))}
       </ul>
-      <p className="count">{open} open</p>
+      <footer>
+        <p className="count">{open} open</p>
+        <button onClick={clearCompleted} disabled={completed === 0}>
+          Clear completed
+        </button>
+      </footer>
     </main>
   );
 }

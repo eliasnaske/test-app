@@ -70,6 +70,13 @@ def create_app(db_path: str | None = None, static_dir: Path | None = FRONTEND_DI
         conn.commit()
         return _to_todo(get_row(todo_id))
 
+    # Registered before /api/todos/{todo_id} so "completed" isn't parsed as an id.
+    @app.delete("/api/todos/completed")
+    def clear_completed() -> dict[str, int]:
+        cur = conn.execute("DELETE FROM todos WHERE done = 1")
+        conn.commit()
+        return {"deleted": cur.rowcount}
+
     @app.delete("/api/todos/{todo_id}", status_code=status.HTTP_204_NO_CONTENT)
     def delete_todo(todo_id: int) -> Response:
         get_row(todo_id)
